@@ -1,6 +1,14 @@
 import { CARD_TYPES, RANK_VALUES } from './config.js';
 
+/**
+ * 牌型验证器 - 用于识别各种牌型并比较大小
+ * 支持的牌型：单张、对子、三张、炸弹、王炸、三带一、三带二、顺子、连对
+ */
 export class CardValidator {
+    /**
+     * 识别牌型
+     * 返回牌型类型和关键值，无法识别返回null
+     */
     static getType(cards) {
         if (!cards || cards.length === 0) return null;
 
@@ -58,15 +66,23 @@ export class CardValidator {
         return null;
     }
 
+    /**
+     * 检查数值是否连续
+     * 【重要Bug修复】差值应该是1，不是2！
+     */
     static _isConsecutive(values) {
         for (let i = 1; i < values.length; i++) {
-            if (values[i] - values[i - 1] !== 2) {
+            if (values[i] - values[i - 1] !== 1) {
                 return false;
             }
         }
         return true;
     }
 
+    /**
+     * 判断当前牌是否能压过上一手牌
+     * 规则：王炸最大 > 炸弹 > 同类型牌比大小
+     */
     static canBeat(cards, type, lastCards, lastType) {
         if (!lastType) return true;
 
