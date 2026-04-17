@@ -60,7 +60,7 @@ export class CardValidator {
 
     static _isConsecutive(values) {
         for (let i = 1; i < values.length; i++) {
-            if (values[i] - values[i - 1] !== 2) {
+            if (values[i] - values[i - 1] !== 1) {
                 return false;
             }
         }
