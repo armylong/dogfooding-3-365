@@ -1,3 +1,7 @@
+/**
+ * 斗地主游戏入口文件
+ * 初始化游戏并绑定事件监听器
+ */
 import { Game } from './game.js';
 
 document.addEventListener('DOMContentLoaded', () => {

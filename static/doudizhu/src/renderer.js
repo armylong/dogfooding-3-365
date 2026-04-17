@@ -1,21 +1,43 @@
+/**
+ * 渲染器类
+ * 负责游戏画面的绘制
+ */
 import { COLORS, CARD_WIDTH, CARD_HEIGHT, CARD_OVERLAP } from './config.js';
 
 export class Renderer {
+    /**
+     * 构造函数
+     * @param {HTMLCanvasElement} canvas - 画布元素
+     */
     constructor(canvas) {
         this.canvas = canvas;
         this.ctx = canvas.getContext('2d');
     }
 
+    /**
+     * 清空画布
+     */
     clear() {
         this.ctx.fillStyle = COLORS.BACKGROUND;
         this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
     }
 
+    /**
+     * 绘制背景
+     */
     drawBackground() {
         this.ctx.fillStyle = COLORS.BACKGROUND;
         this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
     }
 
+    /**
+     * 绘制一张扑克牌
+     * @param {number} x - X坐标
+     * @param {number} y - Y坐标
+     * @param {Card} card - 牌对象
+     * @param {boolean} faceUp - 是否正面朝上
+     * @param {boolean} selected - 是否被选中
+     */
     drawCard(x, y, card, faceUp = true, selected = false) {
         const drawY = selected ? y - 20 : y;
 
@@ -49,6 +71,12 @@ export class Renderer {
         }
     }
 
+    /**
+     * 绘制所有玩家信息
+     * @param {Array} players - 玩家数组
+     * @param {number} currentIndex - 当前玩家索引
+     * @param {number} landlordIndex - 地主索引
+     */
     drawPlayers(players, currentIndex, landlordIndex) {
         for (let i = 0; i < players.length; i++) {
             const player = players[i];
@@ -85,6 +113,11 @@ export class Renderer {
         }
     }
 
+    /**
+     * 绘制底牌
+     * @param {Array} cards - 底牌数组
+     * @param {boolean} visible - 是否可见
+     */
     drawBottomCards(cards, visible) {
         const startX = this.canvas.width / 2 - (3 * 30) / 2;
         for (let i = 0; i < cards.length; i++) {
@@ -96,6 +129,13 @@ export class Renderer {
         this.ctx.fillText('底牌', this.canvas.width / 2, 110);
     }
 
+    /**
+     * 绘制玩家手牌
+     * @param {Array} cards - 手牌数组
+     * @param {number} startX - 起始X坐标
+     * @param {number} y - Y坐标
+     * @param {Array} selectedIndices - 选中的牌索引
+     */
     drawPlayerCards(cards, startX, y, selectedIndices) {
         for (let i = 0; i < cards.length; i++) {
             const isSelected = selectedIndices.includes(i);
@@ -103,6 +143,11 @@ export class Renderer {
         }
     }
 
+    /**
+     * 绘制最后出的牌
+     * @param {Array} cards - 牌数组
+     * @param {number} playerIndex - 出牌玩家索引
+     */
     drawLastPlay(cards, playerIndex) {
         let x, y;
         if (playerIndex === 0) {
@@ -121,6 +166,14 @@ export class Renderer {
         }
     }
 
+    /**
+     * 绘制按钮
+     * @param {number} x - X坐标
+     * @param {number} y - Y坐标
+     * @param {number} width - 宽度
+     * @param {number} height - 高度
+     * @param {string} text - 按钮文字
+     */
     drawButton(x, y, width, height, text) {
         this.ctx.fillStyle = COLORS.BUTTON;
         this.ctx.fillRect(x, y, width, height);
@@ -135,6 +188,10 @@ export class Renderer {
         this.ctx.fillText(text, x + width / 2, y + height / 2);
     }
 
+    /**
+     * 绘制游戏结束画面
+     * @param {string} message - 结束消息
+     */
     drawGameOver(message) {
         this.ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
         this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
